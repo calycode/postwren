@@ -2,6 +2,9 @@ import { build } from 'esbuild';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { marked } from 'marked';
+import { DEFAULT_QUERY, runAudienceDemo } from './audience-demo.ts';
+import { renderDemoEmailHtml } from './demo-email.ts';
+import { WHY_PAGES } from './why-pages.ts';
 
 const ROOT = process.cwd();
 const DOCS = path.join(ROOT, 'docs');
@@ -300,11 +303,14 @@ async function main(): Promise<void> {
    const manifest = JSON.parse(readFileSync(path.join(DOCS, 'manifest.json'), 'utf8')) as Manifest;
    const shell = readFileSync(path.join(TEMPLATE, 'shell.html'), 'utf8');
    const landing = readFileSync(path.join(TEMPLATE, 'landing.html'), 'utf8');
+   const whyTemplate = readFileSync(path.join(TEMPLATE, 'why.html'), 'utf8');
    const pkg = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')) as {
       version: string;
    };
 
    cpSync(path.join(TEMPLATE, 'docs.css'), path.join(OUT, 'assets', 'docs.css'));
+   cpSync(path.join(TEMPLATE, 'landing.css'), path.join(OUT, 'assets', 'landing.css'));
+   write('assets/demo-email.html', renderDemoEmailHtml());
    if (existsSync(path.join(DOCS, '_media'))) {
       cpSync(path.join(DOCS, '_media'), path.join(OUT, 'assets', 'media'), { recursive: true });
    }
@@ -402,6 +408,9 @@ async function main(): Promise<void> {
          `<meta name="robots" content="noindex"></head><body><a href="${BASE}/docs/">Postwren docs</a></body></html>`,
    );
 
+   const deskResult = runAudienceDemo(DEFAULT_QUERY);
+   if (!deskResult.ok) throw new Error(`Default audience demo query failed: ${deskResult.error}`);
+
    write(
       'index.html',
       fill(landing, {
@@ -411,17 +420,81 @@ async function main(): Promise<void> {
          OG_IMAGE_TAGS: ogImageTags,
          VERSION: pkg.version,
          GENERATED_AT: new Date(manifest.generatedAt).toISOString().slice(0, 10),
+         DESK_QUERY: escapeHtml(DEFAULT_QUERY),
+         DESK_SUMMARY: escapeHtml(deskResult.summary),
+         DESK_ROWS: deskResult.rowsHtml,
+         DESK_SQL: escapeHtml(deskResult.sql),
+         DESK_PARAMS: escapeHtml(deskResult.params),
       }),
    );
 
-   const urls = [`${SITE_URL}/`, ...manifest.entries.map((entry) => canonicalUrl(entry.path))];
+   const generatedAt = new Date(manifest.generatedAt).toISOString().slice(0, 10);
+   for (const page of WHY_PAGES) {
+      const story = page.story.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('\n');
+      const costs = page.costs
+         .map(
+            (item) => `<li><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.text)}</p></li>`,
+         )
+         .join('\n');
+      const answers = page.answers
+         .map(
+            (item) => `<li><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.text)}</p></li>`,
+         )
+         .join('\n');
+      const stops = page.stops.map((stop) => `<li>${escapeHtml(stop)}</li>`).join('\n');
+      const reads = page.reads
+         .map(
+            (read) =>
+               `<li><a href="${escapeHtml(`${BASE}/${read.href}`)}">${escapeHtml(read.label)}</a>` +
+               `<span>${escapeHtml(read.text)}</span></li>`,
+         )
+         .join('\n');
+      const nextHref = page.next.href.startsWith('#')
+         ? `${BASE}/${page.next.href}`
+         : `${BASE}/why/${page.next.href}`;
+      const canonical = `${SITE_URL}/why/${page.slug}.html`;
+
+      write(
+         `why/${page.slug}.html`,
+         fill(whyTemplate, {
+            BASE,
+            MANIFEST_VERSION: manifestVersion,
+            META_TITLE: escapeHtml(page.metaTitle),
+            META_DESCRIPTION: escapeHtml(page.metaDescription),
+            CANONICAL: canonical,
+            OG_IMAGE_TAGS: ogImageTags,
+            KICKER: escapeHtml(page.kicker),
+            TITLE: escapeHtml(page.title),
+            LEDE: escapeHtml(page.lede),
+            STORY: story,
+            COSTS: costs,
+            ANSWER_INTRO: escapeHtml(page.answerIntro),
+            ANSWERS: answers,
+            STOPS: stops,
+            READS: reads,
+            NEXT_HREF: escapeHtml(nextHref),
+            NEXT_KICKER: escapeHtml(page.next.kicker),
+            NEXT_TITLE: escapeHtml(page.next.title),
+            VERSION: pkg.version,
+            GENERATED_AT: generatedAt,
+         }),
+      );
+   }
+
+   const urls = [
+      `${SITE_URL}/`,
+      ...manifest.entries.map((entry) => canonicalUrl(entry.path)),
+      ...WHY_PAGES.map((page) => `${SITE_URL}/why/${page.slug}.html`),
+   ];
    write(
       'sitemap.xml',
       `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
          urls
             .map(
                (url) =>
-                  `   <url><loc>${url}</loc><priority>${url.endsWith('/docs/') ? '0.9' : '0.8'}</priority></url>`,
+                  `   <url><loc>${url}</loc><priority>${
+                     url.endsWith('/docs/') ? '0.9' : url.includes('/why/') ? '0.7' : '0.8'
+                  }</priority></url>`,
             )
             .join('\n') +
          `\n</urlset>\n`,
@@ -431,7 +504,7 @@ async function main(): Promise<void> {
       `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">` +
          `<meta name="viewport" content="width=device-width, initial-scale=1">` +
          `<meta name="color-scheme" content="light dark">` +
-         `<title>Page not found — Postwren docs</title>` +
+         `<title>Page not found | Postwren docs</title>` +
          `<link rel="stylesheet" href="${BASE}/assets/docs.css"></head>` +
          `<body><main style="max-width:40rem;margin:12vh auto;padding:0 1.5rem;font-family:system-ui,sans-serif">` +
          `<h1>Page not found</h1><p>That page does not exist in the Postwren docs.</p>` +
