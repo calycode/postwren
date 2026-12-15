@@ -1,0 +1,225 @@
+<!doctype html>
+<html
+   lang="en"
+   data-theme="light"
+   data-manifest-version="%%MANIFEST_VERSION%%"
+>
+   <head>
+      <meta charset="UTF-8" />
+      <meta
+         name="viewport"
+         content="width=device-width, initial-scale=1.0"
+      />
+      <title>%%META_TITLE%%</title>
+      <meta
+         name="description"
+         content="%%META_DESCRIPTION%%"
+      />
+      <link
+         rel="canonical"
+         href="%%CANONICAL%%"
+      />
+      <meta
+         property="og:type"
+         content="article"
+      />
+      <meta
+         property="og:title"
+         content="%%META_TITLE%%"
+      />
+      <meta
+         property="og:description"
+         content="%%META_DESCRIPTION%%"
+      />
+      <meta
+         property="og:url"
+         content="%%CANONICAL%%"
+      />
+      %%OG_IMAGE_TAGS%%
+      <meta
+         name="twitter:card"
+         content="summary_large_image"
+      />
+      <link
+         rel="icon"
+         href="%%BASE%%/assets/media/favicon.ico"
+         sizes="any"
+      />
+      <link
+         rel="icon"
+         type="image/png"
+         href="%%BASE%%/assets/media/favicon-32.png"
+         sizes="32x32"
+      />
+      <link
+         rel="apple-touch-icon"
+         href="%%BASE%%/assets/media/apple-touch-icon.png"
+      />
+      <meta
+         name="theme-color"
+         content="#f6f4ef"
+         media="(prefers-color-scheme: light)"
+      />
+      <meta
+         name="theme-color"
+         content="#111a1a"
+         media="(prefers-color-scheme: dark)"
+      />
+      <link
+         rel="preconnect"
+         href="https://fonts.googleapis.com"
+      />
+      <link
+         rel="preconnect"
+         href="https://fonts.gstatic.com"
+         crossorigin
+      />
+      <link
+         href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=JetBrains+Mono:wght@400;600&display=swap"
+         rel="stylesheet"
+      />
+      <link
+         href="%%BASE%%/assets/landing.css"
+         rel="stylesheet"
+      />
+      <script>
+         (function () {
+            try {
+               var stored = localStorage.getItem('postwren-docs-theme');
+               document.documentElement.dataset.theme = stored === 'dark' ? 'dark' : 'light';
+            } catch (error) {
+               /* storage blocked: the light default stands */
+            }
+         })();
+      </script>
+   </head>
+   <body class="p-body">
+      <a
+         class="p-skip"
+         href="#main"
+         >Skip to content</a
+      >
+
+      <header class="p-header">
+         <a
+            class="p-brand"
+            href="%%BASE%%/"
+            aria-label="Postwren home"
+         >
+            <img
+               src="%%BASE%%/assets/media/postwren-wordmark.png"
+               alt="Postwren"
+               width="79"
+               height="40"
+            />
+         </a>
+         <div class="p-header__spacer"></div>
+         <nav
+            class="p-header__nav"
+            aria-label="Site"
+         >
+            <a href="%%BASE%%/#story">Story</a>
+            <a href="%%BASE%%/#snags">Snags</a>
+            <a href="%%BASE%%/#inside">The letter</a>
+            <a href="%%BASE%%/#selfhost">Self-host</a>
+            <a href="%%BASE%%/docs/">Docs</a>
+         </nav>
+         <div class="p-header__tools">
+            <button
+               class="p-theme"
+               type="button"
+               data-theme-toggle
+               aria-label="Switch to dark theme"
+               title="Switch to dark theme"
+            >
+               <span
+                  data-theme-icon
+                  aria-hidden="true"
+                  >☀</span
+               >
+            </button>
+         </div>
+      </header>
+
+      <main id="main">
+         <article class="p-why">
+            <header class="p-why__head p-reveal">
+               <p class="p-kicker">%%KICKER%%</p>
+               <h1>%%TITLE%%</h1>
+               <p class="p-why__lede">%%LEDE%%</p>
+            </header>
+
+            <section class="p-why__section p-reveal">
+               <h2>The snag</h2>
+               %%STORY%%
+            </section>
+
+            <section class="p-why__section p-reveal">
+               <h2>What it costs you</h2>
+               <ul class="p-note-list">
+                  %%COSTS%%
+               </ul>
+            </section>
+
+            <section class="p-why__section p-reveal">
+               <h2>How Postwren answers it</h2>
+               <p>%%ANSWER_INTRO%%</p>
+               <ul class="p-note-list">
+                  %%ANSWERS%%
+               </ul>
+            </section>
+
+            <section class="p-why__section p-reveal">
+               <h2>Where it stops</h2>
+               <ul class="p-stops-list">
+                  %%STOPS%%
+               </ul>
+            </section>
+
+            <section class="p-why__section p-reveal">
+               <h2>Keep reading</h2>
+               <ul class="p-reads">
+                  %%READS%%
+               </ul>
+            </section>
+
+            <a
+               class="p-next p-reveal"
+               href="%%NEXT_HREF%%"
+            >
+               <span class="p-next__kicker">%%NEXT_KICKER%%</span>
+               <strong>%%NEXT_TITLE%%</strong>
+            </a>
+         </article>
+      </main>
+
+      <footer class="p-footer">
+         <div class="p-wrap p-footer__inner">
+            <span
+               >MIT licensed · built by
+               <a
+                  href="https://github.com/calycode"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >calycode</a
+               >.</span
+            >
+            <span
+               >v%%VERSION%% · generated %%GENERATED_AT%% · <a href="%%BASE%%/">home</a> ·
+               <a href="%%BASE%%/docs/">docs</a> ·
+               <a
+                  href="https://github.com/calycode/postwren"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >GitHub</a
+               ></span
+            >
+         </div>
+      </footer>
+
+      <script
+         src="%%BASE%%/assets/docs.js"
+         defer
+      ></script>
+   </body>
+</html>

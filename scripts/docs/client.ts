@@ -1,4 +1,5 @@
 import MiniSearch from 'minisearch';
+import { runAudienceDemo } from './audience-demo.ts';
 
 interface DocRecord {
    path: string;
@@ -21,6 +22,11 @@ function applyTheme(theme: string): void {
    document.querySelectorAll<HTMLElement>('[data-theme-icon]').forEach((el) => {
       el.textContent = theme === 'light' ? '☀' : '☾';
    });
+   document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((btn) => {
+      const label = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+   });
 }
 
 function initTheme(): void {
@@ -30,7 +36,9 @@ function initTheme(): void {
    } catch {
       stored = null;
    }
-   applyTheme(stored === 'light' ? 'light' : 'dark');
+   const fallback = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+   const theme = stored === 'light' || stored === 'dark' ? stored : fallback;
+   applyTheme(theme);
 
    document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -267,25 +275,106 @@ async function initSearch(): Promise<void> {
    });
 }
 
-function initLanding(): void {
+function initAudienceDesk(): void {
+   const root = document.querySelector<HTMLElement>('[data-desk]');
+   if (!root) return;
+
+   const input = root.querySelector<HTMLInputElement>('[data-desk-query]');
+   const summary = root.querySelector<HTMLElement>('[data-desk-summary]');
+   const error = root.querySelector<HTMLElement>('[data-desk-error]');
+   const empty = root.querySelector<HTMLElement>('[data-desk-empty]');
+   const people = root.querySelector<HTMLElement>('[data-desk-people]');
+   const sqlWrap = root.querySelector<HTMLElement>('[data-desk-sql-wrap]');
+   const sql = root.querySelector<HTMLElement>('[data-desk-sql]');
+   const params = root.querySelector<HTMLElement>('[data-desk-params]');
+   if (!input || !summary || !error || !empty || !people || !sqlWrap || !sql || !params) return;
+
+   const render = () => {
+      const result = runAudienceDemo(input.value);
+      if (!result.ok) {
+         input.setAttribute('aria-invalid', 'true');
+         summary.textContent = 'Check the query';
+         error.textContent = result.error;
+         error.hidden = false;
+         empty.hidden = true;
+         people.hidden = true;
+         people.replaceChildren();
+         sqlWrap.hidden = true;
+         return;
+      }
+
+      input.removeAttribute('aria-invalid');
+      error.hidden = true;
+      error.textContent = '';
+      summary.textContent = result.summary;
+      // Every value in rowsHtml is escaped by runAudienceDemo.
+      people.innerHTML = result.rowsHtml;
+      people.hidden = result.matched === 0;
+      empty.hidden = result.matched !== 0;
+      sqlWrap.hidden = false;
+      sql.textContent = result.sql;
+      params.textContent = result.params;
+   };
+
+   input.addEventListener('input', render);
+   root.querySelectorAll<HTMLButtonElement>('[data-query]').forEach((button) => {
+      button.addEventListener('click', () => {
+         input.value = button.dataset.query ?? '';
+         render();
+         input.focus();
+      });
+   });
+   render();
+}
+
+function initCopyInstall(): void {
    const button = document.querySelector<HTMLElement>('[data-copy-install]');
-   const code = document.querySelector<HTMLElement>('.d-install code');
+   const code = document.querySelector<HTMLElement>('[data-install-code]');
    if (!button || !code) return;
    button.addEventListener('click', async () => {
+      const text = (code.textContent ?? '').trim();
       try {
-         await navigator.clipboard.writeText(code.textContent ?? '');
+         await navigator.clipboard.writeText(text);
          button.textContent = 'copied';
-         window.setTimeout(() => (button.textContent = 'copy'), 1500);
       } catch {
-         /* clipboard denied — leave the label unchanged */
+         button.textContent = 'copy failed';
       }
+      window.setTimeout(() => (button.textContent = 'copy'), 1600);
    });
+}
+
+function initReveal(): void {
+   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+   const items = Array.from(document.querySelectorAll<HTMLElement>('.p-reveal'));
+   if (!items.length || !('IntersectionObserver' in window)) return;
+
+   document.documentElement.classList.add('is-reveal-ready');
+   const observer = new IntersectionObserver(
+      (entries) => {
+         for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add('is-inview');
+            observer.unobserve(entry.target);
+         }
+      },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.01 },
+   );
+
+   for (const item of items) {
+      if (item.getBoundingClientRect().top < window.innerHeight) {
+         item.classList.add('is-inview');
+      } else {
+         observer.observe(item);
+      }
+   }
 }
 
 function boot(): void {
    initTheme();
    initSidebar();
-   initLanding();
+   initAudienceDesk();
+   initCopyInstall();
+   initReveal();
    void initSearch();
 }
 

@@ -1,7 +1,7 @@
 <!doctype html>
 <html
    lang="en"
-   data-theme="dark"
+   data-theme="light"
    data-manifest-version="%%MANIFEST_VERSION%%"
 >
    <head>
@@ -10,10 +10,10 @@
          name="viewport"
          content="width=device-width, initial-scale=1.0"
       />
-      <title>Postwren — self-hosted email marketing on one Worker</title>
+      <title>Postwren: a small mailer with a long reach</title>
       <meta
          name="description"
-         content="Postwren is self-hosted email marketing on a single Cloudflare Worker: a visual block editor, tag-based audiences, scheduled campaigns, linear automations, signed webhooks, and an API and MCP server for agents."
+         content="Postwren is self-hosted email marketing on one Cloudflare Worker. Write in blocks, choose an audience with tags and fields, send on schedule, and keep the list in your own database."
       />
       <link
          rel="canonical"
@@ -30,11 +30,11 @@
       />
       <meta
          property="og:title"
-         content="Postwren — self-hosted email marketing on one Worker"
+         content="Postwren: a small mailer with a long reach"
       />
       <meta
          property="og:description"
-         content="A small mailer with a long reach: a block editor, tag audiences, campaigns, automations, and agent access on one Cloudflare Worker."
+         content="Small bird. Loud voice. One Worker. A self-hosted email platform with a real block editor, your audience in D1, and Cloudflare carrying the mail."
       />
       <meta
          property="og:url"
@@ -71,22 +71,46 @@
          media="(prefers-color-scheme: dark)"
       />
       <link
-         href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@400;600&display=swap"
+         rel="preconnect"
+         href="https://fonts.googleapis.com"
+      />
+      <link
+         rel="preconnect"
+         href="https://fonts.gstatic.com"
+         crossorigin
+      />
+      <link
+         href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=JetBrains+Mono:wght@400;600&display=swap"
          rel="stylesheet"
       />
       <link
-         href="%%BASE%%/assets/docs.css"
+         href="%%BASE%%/assets/landing.css"
          rel="stylesheet"
       />
+      <script>
+         // Apply the stored theme before first paint so the page does not flash.
+         (function () {
+            try {
+               var stored = localStorage.getItem('postwren-docs-theme');
+               document.documentElement.dataset.theme = stored === 'dark' ? 'dark' : 'light';
+            } catch (error) {
+               /* storage blocked: the light default stands */
+            }
+         })();
+      </script>
    </head>
-   <body
-      class="d-body d-body--landing"
-      data-manifest-version="%%MANIFEST_VERSION%%"
-   >
-      <header class="d-header d-header--landing">
+   <body class="p-body">
+      <a
+         class="p-skip"
+         href="#main"
+         >Skip to content</a
+      >
+
+      <header class="p-header">
          <a
-            class="d-brand"
+            class="p-brand"
             href="%%BASE%%/"
+            aria-label="Postwren home"
          >
             <img
                src="%%BASE%%/assets/media/postwren-wordmark.png"
@@ -95,322 +119,665 @@
                height="40"
             />
          </a>
-         <div class="d-header__spacer"></div>
-         <a
-            class="d-header__link"
-            href="%%BASE%%/docs/user/"
-            >User guide</a
+         <div class="p-header__spacer"></div>
+         <nav
+            class="p-header__nav"
+            aria-label="Page sections"
          >
-         <a
-            class="d-header__link"
-            href="%%BASE%%/docs/developer/"
-            >Developer guide</a
-         >
-         <a
-            class="d-header__link"
-            href="https://github.com/calycode/postwren"
-            target="_blank"
-            rel="noopener noreferrer"
-            >GitHub</a
-         >
-         <button
-            class="d-theme"
-            type="button"
-            data-theme-toggle
-            aria-label="Toggle color theme"
-         >
-            <span data-theme-icon>◐</span>
-         </button>
+            <a href="#story">Story</a>
+            <a href="#snags">Snags</a>
+            <a href="#inside">The letter</a>
+            <a href="#selfhost">Self-host</a>
+            <a href="%%BASE%%/docs/">Docs</a>
+         </nav>
+         <div class="p-header__tools">
+            <button
+               class="p-theme"
+               type="button"
+               data-theme-toggle
+               aria-label="Switch to dark theme"
+               title="Switch to dark theme"
+            >
+               <span
+                  data-theme-icon
+                  aria-hidden="true"
+                  >☀</span
+               >
+            </button>
+         </div>
       </header>
 
-      <main class="d-landing">
-         <section class="d-hero d-hero--landing">
-            <p class="d-hero__eyebrow">Postwren · v%%VERSION%%</p>
-            <h1 class="d-hero__title">One Worker. Your whole list.</h1>
-            <p class="d-hero__lede">
-               Self-hosted email marketing on a single Cloudflare Worker. A visual editor that
-               renders the real email, audiences built from tags and custom fields, scheduled
-               campaigns, linear automations, signed webhooks, and an API and MCP server for agents.
-               Your domain, your list, your sender reputation.
-            </p>
-            <div class="d-hero__actions">
-               <a
-                  class="d-btn d-btn--primary"
-                  href="%%BASE%%/docs/user/"
-                  >Open the user guide</a
+      <main id="main">
+         <section
+            class="p-hero"
+            aria-labelledby="hero-title"
+         >
+            <div class="p-wrap p-hero__grid">
+               <div class="p-hero__copy p-reveal">
+                  <p class="p-kicker">Small bird. Loud voice. One Worker.</p>
+                  <h1
+                     class="p-hero__title"
+                     id="hero-title"
+                  >
+                     A small bird with a <em>loud voice</em>.
+                  </h1>
+                  <p class="p-hero__lede">
+                     Self-hosted email marketing on one Cloudflare Worker. A real block editor,
+                     audiences from tags and fields, scheduled sends, and your list in your own
+                     database.
+                  </p>
+                  <div class="p-hero__actions">
+                     <a
+                        class="p-btn p-btn--primary"
+                        href="#desk"
+                        >Try the audience desk</a
+                     >
+                     <a
+                        class="p-btn"
+                        href="#selfhost"
+                        >Self-host Postwren</a
+                     >
+                  </div>
+                  <p class="p-hero__note">MIT licensed · 18 block types · five sending providers</p>
+               </div>
+
+               <aside
+                  class="p-desk p-reveal"
+                  id="desk"
+                  data-desk
+                  aria-labelledby="desk-title"
                >
-               <a
-                  class="d-btn"
-                  href="%%BASE%%/docs/developer/self-hosting.html"
-                  >Self-host it</a
-               >
-            </div>
-            <div
-               class="d-install"
-               role="group"
-               aria-label="Quick start command"
-            >
-               <div class="d-install__dots"><span></span><span></span><span></span></div>
-               <code
-                  >git clone https://github.com/calycode/postwren.git<br />cd postwren &amp;&amp;
-                  pnpm install &amp;&amp; pnpm db:migrate:local &amp;&amp; pnpm dev</code
-               >
-               <button
-                  class="d-install__copy"
-                  type="button"
-                  data-copy-install
-                  aria-label="Copy quick start command"
-               >
-                  copy
-               </button>
+                  <div class="p-desk__bar">
+                     <span
+                        class="p-desk__dot"
+                        aria-hidden="true"
+                     ></span>
+                     <h2
+                        class="p-desk__title"
+                        id="desk-title"
+                     >
+                        Audience desk
+                     </h2>
+                     <span class="p-desk__meta">sample list · 6 rows</span>
+                  </div>
+                  <div class="p-desk__body">
+                     <label
+                        class="p-desk__label"
+                        for="desk-query"
+                        >Who gets this send?</label
+                     >
+                     <input
+                        class="p-desk__input"
+                        id="desk-query"
+                        type="text"
+                        value="%%DESK_QUERY%%"
+                        data-desk-query
+                        spellcheck="false"
+                        autocomplete="off"
+                        aria-describedby="desk-help desk-error"
+                     />
+                     <p
+                        class="p-desk__hint"
+                        id="desk-help"
+                     >
+                        Query tags and fields:
+                        <code>tag:news -tag:internal meta:plan=pro</code>
+                     </p>
+                     <div
+                        class="p-desk__presets"
+                        role="group"
+                        aria-label="Example queries"
+                     >
+                        <button
+                           type="button"
+                           data-query="tag:news"
+                        >
+                           Everyone on news
+                        </button>
+                        <button
+                           type="button"
+                           data-query="tag:news -tag:internal"
+                        >
+                           News minus internal
+                        </button>
+                        <button
+                           type="button"
+                           data-query="tag:news meta:plan=pro"
+                        >
+                           News on the pro plan
+                        </button>
+                        <button
+                           type="button"
+                           data-query="meta:plan=pro -tag:news"
+                        >
+                           Pro without news
+                        </button>
+                     </div>
+                     <div
+                        class="p-desk__result"
+                        data-desk-result
+                     >
+                        <div class="p-desk__summary">
+                           <strong
+                              data-desk-summary
+                              aria-live="polite"
+                              >%%DESK_SUMMARY%%</strong
+                           >
+                           <span>6 sample rows</span>
+                        </div>
+                        <p
+                           class="p-desk__error"
+                           id="desk-error"
+                           data-desk-error
+                           role="alert"
+                           hidden
+                        ></p>
+                        <p
+                           class="p-desk__empty"
+                           data-desk-empty
+                           hidden
+                        >
+                           No one on this sample list matches. Try removing a term.
+                        </p>
+                        <ul
+                           class="p-desk__people"
+                           data-desk-people
+                        >
+                           %%DESK_ROWS%%
+                        </ul>
+                     </div>
+                     <div
+                        class="p-desk__sql"
+                        data-desk-sql-wrap
+                     >
+                        <div class="p-desk__sql-head">
+                           <span>compiled SQL</span>
+                           <span>parameterised</span>
+                        </div>
+                        <pre><code data-desk-sql>%%DESK_SQL%%</code></pre>
+                        <p class="p-desk__params">
+                           <span>params</span>
+                           <code data-desk-params>%%DESK_PARAMS%%</code>
+                        </p>
+                     </div>
+                  </div>
+                  <p class="p-desk__foot">
+                     Real compiler from <code>@postwren/shared</code>. The six rows are samples.
+                  </p>
+               </aside>
             </div>
          </section>
 
          <section
-            class="d-paths"
-            aria-label="Choose your path"
+            class="p-story"
+            id="story"
+            aria-labelledby="story-title"
          >
-            <a
-               class="d-path"
-               href="%%BASE%%/docs/user/"
-            >
-               <span class="d-path__eyebrow">For marketers</span>
-               <h2 class="d-path__title">Write, segment, send</h2>
-               <p class="d-path__body">
-                  Import a list, compose with blocks, target a tag, and schedule the campaign. The
-                  guide names the tradeoffs instead of hiding them.
-               </p>
-               <span class="d-path__cta">Open the user guide →</span>
-            </a>
-            <a
-               class="d-path"
-               href="%%BASE%%/docs/developer/"
-            >
-               <span class="d-path__eyebrow">For builders</span>
-               <h2 class="d-path__title">Self-host or contribute</h2>
-               <p class="d-path__body">
-                  Deploy one Worker, provision D1, R2, Queues and KV, onboard a sending domain,
-                  connect agents over MCP, and audit the system. Architecture and reference
-                  included.
-               </p>
-               <span class="d-path__cta">Open the developer guide →</span>
-            </a>
-         </section>
+            <div class="p-wrap p-story__grid">
+               <div class="p-story__copy p-reveal">
+                  <p class="p-kicker">The short story</p>
+                  <h2 id="story-title">A wren, a fence post, and a letter.</h2>
+                  <p class="p-story__lead">
+                     A wren is small. Its song still carries across the fence.
+                  </p>
+                  <p>
+                     Postwren borrows that shape. One small Cloudflare Worker holds the editor,
+                     audience, campaigns, automations and agent endpoint. Cloudflare carries the
+                     mail. Your list stays in your database.
+                  </p>
+                  <p>
+                     Hosted platforms kept growing into media companies. Self-hosted kits left you
+                     fragments and glue. Postwren is the smaller middle: a real editor, honest
+                     limits, one deploy.
+                  </p>
+                  <p class="p-story__pull">
+                     Own the list. Own the send.
+                     <span>A small mailer with a long reach.</span>
+                  </p>
+               </div>
 
-         <section
-            class="d-feature-group"
-            aria-label="For marketers"
-         >
-            <div class="d-feature-group__head">
-               <span class="d-path__eyebrow">For marketers</span>
-               <h2>The list is the product</h2>
-               <p>
-                  Every screen points at one outcome: the right people receive a message they can
-                  read, and the list survives the send.
-               </p>
-            </div>
-            <div class="d-features">
-               <article class="d-feature">
-                  <h3>Blocks, not HTML</h3>
-                  <p>
-                     Eighteen block types, a live canvas, revisions, and saved blocks. Preview and
-                     send run the same renderer, so the inbox matches the editor.
-                  </p>
-               </article>
-               <article class="d-feature">
-                  <h3>Audiences from tags and fields</h3>
-                  <p>
-                     <code>tag:news -tag:internal</code> plus <code>meta:plan=pro</code>, compiled
-                     to parameterised SQL. Pending, unsubscribed and suppressed rows never enter an
-                     audience.
-                  </p>
-               </article>
-               <article class="d-feature">
-                  <h3>A campaign is a frozen snapshot</h3>
-                  <p>
-                     Content and metadata freeze at schedule. Editing the template afterwards cannot
-                     change an in-flight send, and replaying a queue batch sends nothing twice.
-                  </p>
-               </article>
-               <article class="d-feature">
-                  <h3>Every send has a web version</h3>
-                  <p>
-                     <code>/p/&lt;campaign id&gt;</code> renders the frozen snapshot. A signed
-                     per-recipient token keeps merge tags and unsubscribe working for the reader.
-                  </p>
-               </article>
-               <article class="d-feature">
-                  <h3>Automations stay linear</h3>
-                  <p>
-                     Four triggers, six step types, versioned runs. No workflow canvas, no branching
-                     graph, no hidden state.
-                  </p>
-               </article>
-               <article class="d-feature">
-                  <h3>Honest analytics</h3>
-                  <p>
-                     Clicks are the real metric. Opens are approximate because Apple Mail and
-                     corporate proxies pre-fetch pixels, and the app says so.
-                  </p>
-               </article>
+               <figure class="p-story__figure p-reveal">
+                  <img
+                     class="p-story__art"
+                     src="%%BASE%%/assets/media/wren-story.png"
+                     alt="A brown wren perched on a wooden fence post holds an envelope in its beak. A dotted trail winds from the letter toward a cloud and a warm orange sun."
+                     width="1088"
+                     height="725"
+                     loading="lazy"
+                     decoding="async"
+                  />
+                  <figcaption>The whole stack: one bird, one post, one Worker.</figcaption>
+               </figure>
             </div>
          </section>
 
          <section
-            class="d-feature-group"
-            aria-label="For builders"
+            class="p-snags"
+            id="snags"
+            aria-labelledby="snags-title"
          >
-            <div class="d-feature-group__head">
-               <span class="d-path__eyebrow">For builders</span>
-               <h2>One Worker, no hidden service</h2>
-               <p>
-                  The SPA, API, media proxy, MCP endpoint, OAuth provider, queues and cron job
-                  deploy together. There is no second service to keep alive.
-               </p>
-            </div>
-            <div class="d-features">
-               <article class="d-feature">
-                  <h3>Cloudflare-native</h3>
-                  <p>
-                     Hono on Workers, D1 for data, R2 for media, Queues for dispatch and email
-                     events, Cron for the sweep. One <code>wrangler deploy</code>.
-                  </p>
-               </article>
-               <article class="d-feature">
-                  <h3>Five integration surfaces</h3>
-                  <p>
-                     A public subscribe endpoint for marketing sites, signed outbound webhooks,
-                     scoped API keys, transactional email, and an OAuth-protected MCP server.
-                  </p>
-               </article>
-               <article class="d-feature">
-                  <h3>The email layer is its own package</h3>
-                  <p>
-                     <code>@postwren/email</code> is an IR plus a renderer that emits only
-                     table/tr/td with inline styles. No React, no DOM, no Node APIs.
-                  </p>
-               </article>
-               <article class="d-feature">
-                  <h3>Deliberately narrow</h3>
-                  <p>
-                     No workflow canvas, no A/B testing, no multi-tenant billing. The parts that are
-                     missing were left out on purpose, not postponed quietly.
-                  </p>
-               </article>
+            <div class="p-wrap">
+               <div class="p-section-head p-reveal">
+                  <p class="p-kicker">Three snags</p>
+                  <h2 id="snags-title">Where newsletters usually snag.</h2>
+                  <p>Three places email tools trip up. Each has a short note of its own.</p>
+               </div>
+               <div class="p-snags__grid">
+                  <article class="p-snag p-snag--lead p-reveal">
+                     <p class="p-snag__num">Snag 01 · The list</p>
+                     <h3>Your list lives in someone else's house.</h3>
+                     <p>
+                        Platforms keep adding wings. Your audience sits inside their product, and
+                        leaving becomes a migration project.
+                     </p>
+                     <a
+                        class="p-textlink"
+                        href="%%BASE%%/why/the-list.html"
+                        >Read how the list stays yours</a
+                     >
+                  </article>
+                  <div class="p-snags__stack">
+                     <article class="p-snag p-reveal">
+                        <p class="p-snag__num">Snag 02 · The preview</p>
+                        <h3>The preview lies.</h3>
+                        <p>
+                           Page builders show you a web page. Outlook uses Word's engine. Tidy
+                           previews arrive broken.
+                        </p>
+                        <a
+                           class="p-textlink"
+                           href="%%BASE%%/why/the-preview.html"
+                           >Read why the preview can be trusted</a
+                        >
+                     </article>
+                     <article class="p-snag p-reveal">
+                        <p class="p-snag__num">Snag 03 · The glue</p>
+                        <h3>Or you glue five services together.</h3>
+                        <p>
+                           An editor, a sender, a queue, a bounce webhook, a suppression list. The
+                           seams are where double sends live.
+                        </p>
+                        <a
+                           class="p-textlink"
+                           href="%%BASE%%/why/the-stack.html"
+                           >Read what the glue forgets</a
+                        >
+                     </article>
+                  </div>
+               </div>
             </div>
          </section>
 
          <section
-            class="d-screens"
-            aria-label="Integration surfaces"
+            class="p-letter"
+            id="inside"
+            aria-labelledby="letter-title"
          >
-            <div class="d-screens__head">
-               <span class="d-path__eyebrow">Interfaces</span>
-               <h2>Four ways in, one access model</h2>
-               <p>
-                  Every surface uses the same envelopes, scopes and suppression rules. The examples
-                  below are the shapes you will actually handle.
-               </p>
-            </div>
-            <div class="d-surfaces">
-               <article class="d-surface">
-                  <h3>Newsletter form</h3>
-                  <p>Publishable key, per-key origins, honeypot and optional double opt-in.</p>
-                  <pre><code>curl -X POST https://mail.example.com/api/public/subscribe \
-  -H 'authorization: Bearer pk_live_...' \
-  -H 'content-type: application/json' \
-  -d '{"email":"ada@example.com","tags":["news"]}'</code></pre>
-               </article>
-               <article class="d-surface">
-                  <h3>Transactional email</h3>
-                  <p>
-                     A scoped <code>pwr_</code> key, one recipient, no campaign or recipient rows.
+            <div class="p-wrap p-letter__grid">
+               <div class="p-letter__copy p-reveal">
+                  <p class="p-kicker">The letter that arrives</p>
+                  <h2 id="letter-title">What you see is what sends.</h2>
+                  <p class="p-letter__lead">
+                     Preview and send come from the same <code>renderEmail</code> call. Only link
+                     resolution differs.
                   </p>
-                  <pre><code>curl -X POST https://mail.example.com/api/v1/emails \
-  -H "authorization: Bearer $POSTWREN_KEY" \
-  -H 'content-type: application/json' \
-  -d '{"to":"ada@example.com","subject":"Your receipt","html":"&lt;p&gt;Thanks.&lt;/p&gt;"}'</code></pre>
-               </article>
-               <article class="d-surface">
-                  <h3>Signed webhooks</h3>
-                  <p>Retried with backoff, logged per attempt, verified with hex HMAC-SHA256.</p>
-                  <pre><code>{
-  "id": "whd_...",
-  "event": "subscriber.created",
-  "created_at": 1767225600,
-  "data": { "id": "sub_...", "email": "ada@example.com" }
-}</code></pre>
-               </article>
-               <article class="d-surface">
-                  <h3>Agents over MCP</h3>
-                  <p>25 scoped tools at <code>/mcp</code>, for API keys or an OAuth connector.</p>
-                  <pre><code>{
-  "jsonrpc": "2.0",
-  "id": 1,
-  "method": "tools/call",
-  "params": {
-    "name": "list_subscribers",
-    "arguments": { "tag": "news", "limit": 25 }
-  }
-}</code></pre>
-               </article>
+                  <ul class="p-points">
+                     <li>
+                        <h3>Built for the hard inbox</h3>
+                        <p>
+                           Table-only HTML, inline styles and MSO conditionals. The layout Outlook
+                           on Windows can read.
+                        </p>
+                     </li>
+                     <li>
+                        <h3>Eighteen blocks, real revisions</h3>
+                        <p>
+                           Repeat collections, immutable revisions and block notes on stable ids.
+                        </p>
+                     </li>
+                     <li>
+                        <h3>A warning before Gmail clips</h3>
+                        <p>
+                           The toolbar shows live bytes and warns above 102,400. Test sends deliver
+                           one real copy first.
+                        </p>
+                     </li>
+                  </ul>
+               </div>
+               <figure class="p-inbox p-reveal">
+                  <div class="p-inbox__bar">
+                     <span>Example email · rendered by @postwren/email</span>
+                     <a
+                        href="%%BASE%%/assets/demo-email.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Open on its own</a
+                     >
+                  </div>
+                  <iframe
+                     class="p-inbox__frame"
+                     src="%%BASE%%/assets/demo-email.html"
+                     title="Example email rendered by the Postwren renderer"
+                     loading="lazy"
+                  ></iframe>
+                  <figcaption class="p-inbox__caption">
+                     Generated at build time by @postwren/email. Real tables, no mockup.
+                  </figcaption>
+               </figure>
             </div>
          </section>
 
-         <section class="d-tradeoffs">
-            <h2>What Postwren does not do</h2>
-            <ul>
-               <li>No workflow canvas or branching automation graph. Runs are linear by design.</li>
-               <li>No A/B testing, no send-time optimisation, no paid-tier feature gating.</li>
-               <li>
-                  No multi-tenant billing or account hierarchy. One install usually means one list.
-               </li>
-               <li>
-                  No deliverability guarantee. Cloudflare owns the MTA; you own the domain and the
-                  list.
-               </li>
-            </ul>
+         <section
+            class="p-route"
+            aria-labelledby="route-title"
+         >
+            <div class="p-wrap">
+               <div class="p-route__panel p-reveal">
+                  <div class="p-section-head p-section-head--panel">
+                     <p class="p-kicker">Postal route</p>
+                     <h2 id="route-title">Four stops from draft to doorstep.</h2>
+                     <p>
+                        Every send takes the same small path. The state stays in your own tables.
+                     </p>
+                  </div>
+                  <ol class="p-stops">
+                     <li>
+                        <div class="p-stop__mark">
+                           <span>01</span>
+                           <h3>Write it</h3>
+                        </div>
+                        <div class="p-stop__body">
+                           <p>
+                              Start from a starter or a blank page. Blocks, saved blocks, two-second
+                              autosave and immutable revisions.
+                           </p>
+                           <a
+                              class="p-textlink"
+                              href="%%BASE%%/docs/user/templates.html"
+                              >Templates and the editor</a
+                           >
+                        </div>
+                     </li>
+                     <li>
+                        <div class="p-stop__mark">
+                           <span>02</span>
+                           <h3>Address it</h3>
+                        </div>
+                        <div class="p-stop__body">
+                           <p>
+                              Tags and custom fields, or a CSV import. Pending, unsubscribed,
+                              bounced and complained rows stay out.
+                           </p>
+                           <a
+                              class="p-textlink"
+                              href="%%BASE%%/docs/user/subscribers.html"
+                              >Subscribers and tags</a
+                           >
+                        </div>
+                     </li>
+                     <li>
+                        <div class="p-stop__mark">
+                           <span>03</span>
+                           <h3>Send it</h3>
+                        </div>
+                        <div class="p-stop__body">
+                           <p>
+                              Scheduling freezes the snapshot. Each recipient is claimed once, so
+                              retries never double-send. Five sending providers, pinned per
+                              campaign.
+                           </p>
+                           <a
+                              class="p-textlink"
+                              href="%%BASE%%/docs/user/campaigns.html"
+                              >Campaigns</a
+                           >
+                        </div>
+                     </li>
+                     <li>
+                        <div class="p-stop__mark">
+                           <span>04</span>
+                           <h3>Hear back</h3>
+                        </div>
+                        <div class="p-stop__body">
+                           <p>
+                              Clicks are reliable; opens are approximate and labelled so. Every send
+                              gets a public web version. Bounces and complaints suppress everywhere.
+                           </p>
+                           <a
+                              class="p-textlink"
+                              href="%%BASE%%/docs/user/automations.html"
+                              >Automations and runs</a
+                           >
+                        </div>
+                     </li>
+                  </ol>
+               </div>
+            </div>
          </section>
 
-         <section class="d-cta">
-            <h2>Start with the guide that fits</h2>
-            <p>
-               Both paths lead to the same app. Pick the one that matches what you are doing today.
-            </p>
-            <div class="d-hero__actions">
-               <a
-                  class="d-btn d-btn--primary"
-                  href="%%BASE%%/docs/user/"
-                  >I'm here to send</a
+         <section
+            class="p-doors"
+            aria-labelledby="doors-title"
+         >
+            <div class="p-wrap">
+               <div class="p-section-head p-reveal">
+                  <p class="p-kicker">Other doors</p>
+                  <h2 id="doors-title">Ways into the same house.</h2>
+                  <p>Forms, scripts, webhooks and agents share one access model.</p>
+               </div>
+               <ul class="p-door-list">
+                  <li>
+                     <div class="p-door__name">
+                        <h3>Newsletter form</h3>
+                        <code>POST /api/public/subscribe</code>
+                     </div>
+                     <p>
+                        A <code>pk_live_</code> key, origin allowlist, honeypot and optional double
+                        opt-in with Turnstile.
+                     </p>
+                     <a href="%%BASE%%/docs/developer/public-subscribe.html"
+                        >Public subscribe contract</a
+                     >
+                  </li>
+                  <li>
+                     <div class="p-door__name">
+                        <h3>Scripts and apps</h3>
+                        <code>Authorization: Bearer pwr_...</code>
+                     </div>
+                     <p>
+                        Scoped keys for subscribers, campaigns, templates, media and transactional
+                        email through <code>/api/v1/*</code>.
+                     </p>
+                     <a href="%%BASE%%/docs/developer/agent-access.html">Agent access and keys</a>
+                  </li>
+                  <li>
+                     <div class="p-door__name">
+                        <h3>Webhooks</h3>
+                        <code>X-Postwren-Signature</code>
+                     </div>
+                     <p>
+                        Signed, retried POSTs for subscriber and campaign events, with a per-attempt
+                        delivery log.
+                     </p>
+                     <a href="%%BASE%%/docs/developer/webhooks.html">Webhooks</a>
+                  </li>
+                  <li>
+                     <div class="p-door__name">
+                        <h3>AI agents</h3>
+                        <code>/mcp</code>
+                     </div>
+                     <p>
+                        Streamable MCP with OAuth or a <code>pwr_</code> key. Twenty-five scoped
+                        tools for lists, campaigns, templates and sending.
+                     </p>
+                     <a href="%%BASE%%/docs/developer/reference/mcp-tools.html">MCP tools</a>
+                  </li>
+                  <li>
+                     <div class="p-door__name">
+                        <h3>EmDash sites</h3>
+                        <code>@postwren/emdash</code>
+                     </div>
+                     <p>
+                        A native plugin that proxies signups and renders settings in the EmDash
+                        admin.
+                     </p>
+                     <a href="%%BASE%%/docs/developer/emdash-plugin.html">EmDash plugin</a>
+                  </li>
+               </ul>
+            </div>
+         </section>
+
+         <section
+            class="p-tradeoffs"
+            aria-labelledby="tradeoffs-title"
+         >
+            <div class="p-wrap">
+               <div class="p-tradeoffs__card p-reveal">
+                  <div class="p-tradeoffs__head">
+                     <p class="p-kicker">Honest limits</p>
+                     <h2 id="tradeoffs-title">What Postwren leaves out.</h2>
+                     <p class="p-tradeoffs__motto">No chimp. No circus. Just a wren.</p>
+                  </div>
+                  <ul class="p-tradeoffs__list">
+                     <li>
+                        Linear automations only: four triggers, six step types, at most 30 steps. No
+                        branching canvas.
+                     </li>
+                     <li>No A/B testing, send-time optimisation or paid-tier gating.</li>
+                     <li>
+                        One owner, one list, one publication. No roles or multi-tenant billing.
+                     </li>
+                     <li>
+                        No deliverability guarantee. Cloudflare or your provider owns the MTA; you
+                        own the domain and consent.
+                     </li>
+                     <li>
+                        Sending is not free. Workers Paid is required, and mail is metered. One
+                        platform bill, no seat tax.
+                     </li>
+                     <li>No ad network, payments, community, podcast host or website builder.</li>
+                  </ul>
+               </div>
+            </div>
+         </section>
+
+         <section
+            class="p-selfhost"
+            id="selfhost"
+            aria-labelledby="selfhost-title"
+         >
+            <div class="p-wrap p-selfhost__grid">
+               <div class="p-selfhost__copy p-reveal">
+                  <p class="p-kicker">Take it home</p>
+                  <h2 id="selfhost-title">Clone it, migrate, run it.</h2>
+                  <p>
+                     Run it locally with Node 22 and pnpm 11. The dev server prints your sign-in
+                     code instead of sending mail.
+                  </p>
+                  <ol class="p-steps">
+                     <li>
+                        <h3>Clone and install</h3>
+                        <p>One repo holds the Worker, editor, API and docs.</p>
+                     </li>
+                     <li>
+                        <h3>Create a local database</h3>
+                        <p>Apply the D1 migrations. Reset it whenever you like.</p>
+                     </li>
+                     <li>
+                        <h3>Start both sides</h3>
+                        <p>Admin on 5173, Worker on 8787, mail logged to the dev sink.</p>
+                     </li>
+                  </ol>
+               </div>
+               <div
+                  class="p-code p-reveal"
+                  role="group"
+                  aria-label="Local quick start"
                >
-               <a
-                  class="d-btn"
-                  href="%%BASE%%/docs/developer/"
-                  >I'm here to self-host</a
-               >
+                  <div class="p-code__bar">
+                     <span>local quick start</span>
+                     <button
+                        class="p-code__copy"
+                        type="button"
+                        data-copy-install
+                        aria-label="Copy local quick start commands"
+                     >
+                        copy
+                     </button>
+                  </div>
+                  <pre><code data-install-code>git clone https://github.com/calycode/postwren.git
+cd postwren
+
+pnpm install
+pnpm db:migrate:local
+pnpm dev</code></pre>
+                  <p class="p-code__note">
+                     Sign in at localhost:5173/login with dev@example.com. Mail stays local.
+                  </p>
+               </div>
+            </div>
+         </section>
+
+         <section
+            class="p-paths"
+            aria-labelledby="paths-title"
+         >
+            <div class="p-wrap">
+               <div class="p-section-head p-reveal">
+                  <p class="p-kicker">Pick a door</p>
+                  <h2 id="paths-title">Two guides, one app.</h2>
+               </div>
+               <div class="p-paths__grid">
+                  <a
+                     class="p-path p-reveal"
+                     href="%%BASE%%/docs/user/"
+                  >
+                     <span class="p-path__eyebrow">For the sender</span>
+                     <span class="p-path__title">I'm here to send.</span>
+                     <span class="p-path__body">
+                        Import a list, write a block email, pick an audience, schedule it and read
+                        the clicks.
+                     </span>
+                     <span class="p-path__cta">Open the user guide</span>
+                  </a>
+                  <a
+                     class="p-path p-path--ink p-reveal"
+                     href="%%BASE%%/docs/developer/"
+                  >
+                     <span class="p-path__eyebrow">For the builder</span>
+                     <span class="p-path__title">I'm here to self-host.</span>
+                     <span class="p-path__body">
+                        Architecture, self-hosting, providers, webhooks, HTTP API and the 25 MCP
+                        tools.
+                     </span>
+                     <span class="p-path__cta">Open the developer guide</span>
+                  </a>
+               </div>
             </div>
          </section>
       </main>
 
-      <footer class="d-footer d-footer--landing">
-         <span
-            >MIT licensed · built by
-            <a
-               href="https://github.com/calycode"
-               target="_blank"
-               rel="noopener noreferrer"
-               >calycode</a
-            >.</span
-         >
-         <span
-            >Generated %%GENERATED_AT%% · <a href="%%BASE%%/docs/">docs</a> ·
-            <a
-               href="https://github.com/calycode/postwren"
-               target="_blank"
-               rel="noopener noreferrer"
-               >GitHub</a
-            ></span
-         >
+      <footer class="p-footer">
+         <div class="p-wrap p-footer__inner">
+            <span
+               >MIT licensed · built by
+               <a
+                  href="https://github.com/calycode"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >calycode</a
+               >.</span
+            >
+            <span
+               >v%%VERSION%% · generated %%GENERATED_AT%% · <a href="%%BASE%%/docs/">docs</a> ·
+               <a
+                  href="https://github.com/calycode/postwren"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >GitHub</a
+               ></span
+            >
+         </div>
       </footer>
 
       <script
