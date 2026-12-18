@@ -4,8 +4,9 @@
    "$schema": "../../node_modules/wrangler/config-schema.json",
    "name": "postwren-docs",
    "compatibility_date": "2026-09-01",
-   // A custom domain is not chosen yet. Keep workers.dev until it is.
-   "workers_dev": true,
+   // The docs and landing are served from the custom domain only.
+   "workers_dev": false,
+   "routes": [{ "pattern": "postwren-landing.calycode.com", "custom_domain": true }],
    "assets": {
       "directory": "./dist",
       "html_handling": "auto-trailing-slash",

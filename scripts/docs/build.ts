@@ -12,7 +12,10 @@ const OUT = path.join(ROOT, 'packages', 'docs', 'dist');
 const TEMPLATE = path.join(ROOT, 'util-resources', 'docs-template');
 
 const BASE = (process.env.DOCS_BASE ?? '').replace(/\/$/, '');
-const SITE_URL = (process.env.DOCS_SITE_URL ?? 'https://postwren.email').replace(/\/$/, '');
+const SITE_URL = (process.env.DOCS_SITE_URL ?? 'https://postwren-landing.calycode.com').replace(
+   /\/$/,
+   '',
+);
 const REPO_URL = 'https://github.com/calycode/postwren/blob/main';
 const REPO_PREFIXES = ['/packages/', '/migrations/', '/scripts/', '/e2e/'];
 const HAS_OG_IMAGE = existsSync(path.join(DOCS, '_media', 'og-image.png'));
