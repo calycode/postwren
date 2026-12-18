@@ -41,8 +41,8 @@ pnpm --filter @postwren/docs deploy   # build the site, then wrangler deploy
 `wrangler.jsonc` routes the Worker at `postwren-landing.calycode.com` and keeps
 `workers_dev` off. `DOCS_SITE_URL` defaults to that origin, so canonical URLs,
 `sitemap.xml` and the redirect page point there; override it only for a staging
-build. The zone's image URL transformations are disabled on this Worker so the
-static PNGs are served raw.
+build. Worker image URL transformations are enabled with the custom host as an
+allowed origin so the PNG artwork is served.
 
 Drop an `og-image.png` into `docs/_media` to turn on the Open Graph image; the
 build omits the tag while the file is missing.

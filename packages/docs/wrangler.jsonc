@@ -7,6 +7,13 @@
    // The docs and landing are served from the custom domain only.
    "workers_dev": false,
    "routes": [{ "pattern": "postwren-landing.calycode.com", "custom_domain": true }],
+   // The zone's image layer needs this Worker's own host as an allowed source.
+   "images": {
+      "url_transformations": {
+         "enabled": true,
+         "allowed_origins": ["postwren-landing.calycode.com"],
+      },
+   },
    "assets": {
       "directory": "./dist",
       "html_handling": "auto-trailing-slash",
