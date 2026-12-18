@@ -1,7 +1,8 @@
 # @postwren/docs
 
 The docs site and landing page. Markdown lives in `docs/`; this package holds
-the build output only. Nothing is deployed yet.
+the build output only. It deploys as the `postwren-docs` assets Worker at
+https://postwren-landing.calycode.com.
 
 ## Build locally
 
@@ -31,13 +32,17 @@ table and `packages/api/src/mcp/tools.ts`. Do not edit them by hand.
 The logo, wordmark and favicon are copied from `packages/webapp/public` at build
 time, so `pnpm brand:assets` remains the only place brand art is changed.
 
-## Before a future deploy
+## Deploy
 
-1. Pick a domain and set `routes` in `wrangler.jsonc` (turn `workers_dev` off if
-   the docs should only be reachable there).
-2. Set `DOCS_SITE_URL` in the build environment so canonical URLs and
-   `sitemap.xml` point at the real origin.
-3. Add a CI step that runs `pnpm docs:build` and deploys this package. It is
-   intentionally absent for now.
-4. Drop an `og-image.png` into `docs/_media` to turn on the Open Graph image;
-   the build omits the tag while the file is missing.
+```sh
+pnpm --filter @postwren/docs deploy   # build the site, then wrangler deploy
+```
+
+`wrangler.jsonc` routes the Worker at `postwren-landing.calycode.com` and keeps
+`workers_dev` off. `DOCS_SITE_URL` defaults to that origin, so canonical URLs,
+`sitemap.xml` and the redirect page point there; override it only for a staging
+build. Worker image URL transformations are enabled with the custom host as an
+allowed origin so the PNG artwork is served.
+
+Drop an `og-image.png` into `docs/_media` to turn on the Open Graph image; the
+build omits the tag while the file is missing.
